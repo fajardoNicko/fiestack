@@ -38,6 +38,7 @@ public sealed class FiestackDb
         using var tx = conn.BeginTransaction();
         Exec(conn, tx, Schema);
         if (Scalar<long>(conn, tx, "SELECT COUNT(*) FROM categories") == 0) Seed.Run(conn, tx);
+        Exec(conn, tx, "UPDATE festivals SET verification_status = $v WHERE verification_status LIKE 'Incomplete%' AND verification_status <> $v", ("$v", Fiestack.Domain.Verification.Incomplete));
         tx.Commit();
     }
 

@@ -4,7 +4,7 @@
     var cat = Svc.Catalog.FindCategory(Model.CategoryId);
     var size = ViewData["ArtSize"] as string ?? "sm";
 }
-<span class="fest-art fest-art-@size" data-cat="@cat?.Slug">
+<span class="fest-art fest-art-@size pat-@(Model.Id % 4)" data-cat="@cat?.Slug">
     @if (!string.IsNullOrEmpty(Model.ImagePath))
     {
         <img src="@Model.ImagePath" alt="@Model.Name" />
@@ -13,5 +13,5 @@
     {
         <i data-lucide="@(cat?.Icon ?? "sparkles")" aria-hidden="true"></i>
     }
-    <span class="fest-month num">@Months.Short(Model.MonthNo)</span>
+    <span class="fest-month num @(Model.MonthNo is >= 1 and <= 12 ? "" : "is-long")">@(Model.MonthNo is >= 1 and <= 12 ? Months.Short(Model.MonthNo) : "Moves")</span>
 </span>

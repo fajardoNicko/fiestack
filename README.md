@@ -54,7 +54,7 @@ The full explanation is in [docs/DATA_STRUCTURE.md](docs/DATA_STRUCTURE.md).
 
 - C# / .NET 8, ASP.NET Core MVC with Razor views
 - SQLite through `Microsoft.Data.Sqlite` (no EF), parameterized SQL, transactions, `PRAGMA foreign_keys = ON` on every connection
-- Plain CSS: the shared Handaan design tokens (`handaan.css`) plus `fiestack.css`. Fraunces + Manrope from Google Fonts, Lucide icons
+- Plain CSS: one app-specific "fiesta street poster" design system in `fiestack.css` (festival palette with one color per category, banderitas, kiping and sunburst motifs drawn in CSS/SVG). Bricolage Grotesque + Figtree from Google Fonts, Lucide icons
 - xUnit for the tests
 
 ## How to run
@@ -88,7 +88,7 @@ src/Fiestack/
   Infrastructure/  NavigationSession (stack <-> session), Visitor (visitor-id cookie)
   Controllers/     BrowseController, PassportController, ErrorController
   Views/           Browse/*, Passport/*, Shared/*
-  wwwroot/         css/handaan.css, css/fiestack.css, js/site.js, img/logo.svg
+  wwwroot/         css/fiestack.css, js/site.js, img/logo.svg
 tests/Fiestack.Tests/
   StackTests.cs, NavigatorTests.cs, PersistenceTests.cs
 docs/
@@ -97,7 +97,7 @@ docs/
 
 ## Assumptions
 
-- **Festival content is conservative and unverified.** The 42 festivals keep the category, region, location and date text from Appendix A exactly. Histories, highlights and "why" lines contain only short, widely documented facts. Where we were not confident, the field says "Details to be verified with NCCA/TPB." Every festival is marked either **Pending verification** or **Incomplete — needs verification**, and the UI shows this on every card and summary. Nothing is presented as officially confirmed. The source line on every festival is "Verify with NCCA (ncca.gov.ph) / TPB (tpb.gov.ph)".
+- **Festival content is conservative and unverified.** The 42 festivals keep the category, region, location and date text from Appendix A exactly. Histories, highlights and "why" lines contain only short, widely documented facts. Where we were not confident, the field says "Details to be verified with NCCA/TPB." Every festival is marked either **Pending verification** or **Incomplete, needs verification**, and the UI shows this on every card and summary. Nothing is presented as officially confirmed. The source line on every festival is "Verify with NCCA (ncca.gov.ph) / TPB (tpb.gov.ph)".
 - **Month numbers** come from Appendix A.3. For example, Sinulog's "3rd Sunday" is January, Halaran's "1st week" is October, and Paraw Regatta's "3rd Sunday" is February. The A.1 date text is stored unchanged in `date_text`. Moriones, Hinugyaw, Eid'l Fitr, Eid'l Adha and Mawlid have `month_no = NULL` and appear under the **Movable** month chip.
 - **No photos.** The app does not use fabricated or stock photos. `image_path` is NULL for every festival, so each one shows an illustration tile with its category's Lucide icon and the caption "Illustration only · no verified photo yet". If an `image_path` is set later, that image is shown instead.
 - **"Exit" vs "Back"** (an open question in the guideline): both pop one screen. Exit on the first screen (Home) clears the stack and shows a "Fiestack is closed / Start again" state.
@@ -119,3 +119,6 @@ docs/
 | ![Festival summary](docs/screenshots/03-festival-summary.png) | ![Incomplete entry](docs/screenshots/04-summary-incomplete.png) |
 | ![Passport](docs/screenshots/05-passport-empty.png) | ![How it works](docs/screenshots/06-how-it-works.png) |
 | ![Phone summary](docs/screenshots/07-mobile-summary.png) | ![Phone category](docs/screenshots/08-mobile-category.png) |
+| ![Passport with stamps](docs/screenshots/09-passport-stamps.png) | ![Phone home](docs/screenshots/10-mobile-home.png) |
+| ![Phone passport](docs/screenshots/11-mobile-passport.png) | ![Not found](docs/screenshots/12-not-found.png) |
+| ![Module closed](docs/screenshots/13-closed.png) | |

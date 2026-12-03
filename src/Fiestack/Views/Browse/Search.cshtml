@@ -4,33 +4,29 @@
 }
 <partial name="_ScreenBar" model="Model" />
 
-<div class="browse-layout">
-    <div class="browse-main">
-        <header class="page-head">
-            <p class="eyebrow mb-0">Festival search · all 8 categories</p>
-            <h1>@Model.Results.Length result@(Model.Results.Length == 1 ? "" : "s") for “@Model.Query”</h1>
-            <form class="search-bar search-inline" method="post" action="/search" asp-antiforgery="true" role="search">
-                <label class="sr-only" for="q">Search festivals by name</label>
-                <input id="q" name="q" type="search" value="@Model.Query" maxlength="60" required />
-                <button class="btn btn-primary" type="submit"><i data-lucide="search"></i> Search again</button>
-            </form>
-        </header>
-        @if (Model.Results.Length == 0)
+<header class="page-head">
+    <p class="eyebrow">Festival search · all 8 categories</p>
+    <h1>@Model.Results.Length result@(Model.Results.Length == 1 ? "" : "s") for “@Model.Query”</h1>
+    <form class="search-bar search-inline" method="post" action="/search" asp-antiforgery="true" role="search">
+        <label class="sr-only" for="q">Search festivals by name</label>
+        <input id="q" name="q" type="search" value="@Model.Query" maxlength="60" required />
+        <button class="btn btn-ink" type="submit"><i data-lucide="search"></i> Search again</button>
+    </form>
+</header>
+@if (Model.Results.Length == 0)
+{
+    <div class="empty">
+        <span class="kiping"><i data-lucide="search-x"></i></span>
+        <h3>Walang nahanap</h3>
+        <p>No festival name or place matches “@Model.Query”. Try a shorter word like “lantern” or “Cebu”.</p>
+    </div>
+}
+else
+{
+    <div class="fest-grid">
+        @foreach (var f in Model.Results)
         {
-            <div class="empty">
-                <i data-lucide="search-x"></i>
-                <h3>Walang nahanap</h3>
-                <p>No festival name or place matches “@Model.Query”. Try a shorter word like “lantern” or “Cebu”.</p>
-            </div>
-        }
-        else
-        {
-            <div class="fest-grid">
-                @foreach (var f in Model.Results)
-                {
-                    <partial name="_FestivalCard" model="f" />
-                }
-            </div>
+            <partial name="_FestivalCard" model="f" />
         }
     </div>
-</div>
+}

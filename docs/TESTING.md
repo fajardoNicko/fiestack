@@ -1,4 +1,4 @@
-# Fiestack — testing results (2026-12-03)
+# Fiestack testing results (2026-12-03)
 
 ## Unit and persistence tests (`dotnet test`)
 
@@ -13,7 +13,7 @@ Saved_stamps_are_listed_newest_first · Remove_from_middle_keeps_order_of_the_re
 ### `NavigatorTests` (16)
 Drill_down_pushes_home_category_and_summary · Back_restores_previous_screens_in_reverse_order_and_exit_from_home_closes · Next_moves_within_the_same_category_and_wraps_around · Previous_moves_backwards_and_wraps_to_last · Next_never_leaves_the_category_and_back_after_next_returns_to_the_list · Next_on_a_non_summary_screen_is_rejected_and_stack_untouched · Single_festival_category_next_returns_same_festival · Breadcrumb_is_built_from_the_stack_bottom_to_top · Jumping_to_a_breadcrumb_level_pops_everything_above_it · Opening_a_festival_on_an_empty_stack_builds_a_full_path · Opening_the_same_screen_twice_does_not_duplicate_it · Unknown_ids_are_rejected · Filter_replaces_the_category_screen_instead_of_pushing · Search_pushes_once_and_replaces_previous_search · Category_region_and_month_filters_select_matching_festivals · Search_by_name_ignores_case_and_accents
 
-### `PersistenceTests` (11) — temporary SQLite file; "restart" = a new `FiestaService` over the same file
+### `PersistenceTests` (11): temporary SQLite file; "restart" = a new `FiestaService` over the same file
 Seed_loads_the_42_appendix_festivals_into_8_categories_and_13_regions · Seed_preserves_location_region_and_date_text_exactly · Movable_feasts_have_no_month_and_every_festival_shows_verification · Month_and_region_counts_match_appendix_A2_and_A3 · Saved_festivals_survive_restart_newest_first · Resaving_moves_to_top_without_duplicates_and_survives_restart · Removing_a_stamp_persists · Passports_are_kept_separately_per_visitor · Invalid_visitor_or_festival_is_rejected · Ensure_created_twice_does_not_duplicate_seed · Navigation_over_seeded_catalog_walks_whole_category_with_next
 
 ## HTTP smoke test (`smoke_fiestack.py`, against the running app on port 5102)
