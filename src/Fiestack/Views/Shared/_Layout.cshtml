@@ -12,9 +12,7 @@
     <title>@(ViewData["Title"] is string t ? t + " · " : "")Fiestack</title>
     <meta name="description" content="Fiestack: pile up the fiestas, one tap at a time. A Philippine festivals browser." />
     <link rel="icon" href="~/favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/fonts.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/fiestack.css" asp-append-version="true" />
 </head>
 <body>
@@ -50,7 +48,7 @@
         </div>
     </footer>
 
-    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+    <script src="~/lib/lucide/lucide.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
