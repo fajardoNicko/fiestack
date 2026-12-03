@@ -41,6 +41,14 @@ public sealed class HowItWorksModel : ScreenModel
     public required string[] Saved { get; init; }
 }
 
+public sealed record PhotoCredit(Festival Festival, FestivalPhoto Photo);
+
+public sealed class CreditsModel
+{
+    public required PhotoCredit[] Photos { get; init; }
+    public int FestivalCount { get; init; }
+}
+
 public sealed class SearchModel : ScreenModel
 {
     public required string Query { get; init; }
@@ -208,6 +216,15 @@ public sealed class BrowseController : Controller
         var visitor = Visitor.Id(HttpContext);
         var saved = Array.ConvertAll(_svc.Passport(visitor), s => Catalog.FindFestival(s.FestivalId)?.Name ?? "Festival");
         return View(new HowItWorksModel { Crumbs = Navigator.Breadcrumb(stack, Catalog), Closed = _nav.Closed && stack.IsEmpty(), Saved = saved });
+    }
+
+    [HttpGet("credits")]
+    public IActionResult Credits()
+    {
+        var photos = new List<PhotoCredit>();
+        foreach (var f in Catalog.Festivals)
+            foreach (var p in f.Photos) photos.Add(new PhotoCredit(f, p));
+        return View(new CreditsModel { Photos = photos.ToArray(), FestivalCount = Catalog.Festivals.Count(f => f.Photos.Length > 0) });
     }
 
     [HttpGet("go/category/{id:int}")]

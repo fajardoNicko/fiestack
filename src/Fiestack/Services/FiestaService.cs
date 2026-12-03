@@ -58,11 +58,39 @@ public sealed partial class FiestaService
                 while (r.Read())
                     regions.Add(new Region { Id = r.GetInt32(0), Name = r.GetString(1), SortOrder = r.GetInt32(2) });
 
+            var sources = new Dictionary<int, List<FestivalSource>>();
+            using (var cmd = FiestackDb.Command(conn, null, "SELECT source_id, festival_id, title, publisher, url FROM festival_sources ORDER BY festival_id, sort_order, source_id"))
+            using (var r = cmd.ExecuteReader())
+                while (r.Read())
+                {
+                    var src = new FestivalSource { Id = r.GetInt32(0), FestivalId = r.GetInt32(1), Title = r.GetString(2), Publisher = r.GetString(3), Url = r.GetString(4) };
+                    if (!sources.TryGetValue(src.FestivalId, out var list)) sources[src.FestivalId] = list = new List<FestivalSource>();
+                    list.Add(src);
+                }
+
+            var photos = new Dictionary<int, List<FestivalPhoto>>();
+            using (var cmd = FiestackDb.Command(conn, null,
+                "SELECT photo_id, festival_id, file_name, caption, author, license, license_url, file_page FROM festival_photos ORDER BY festival_id, sort_order, photo_id"))
+            using (var r = cmd.ExecuteReader())
+                while (r.Read())
+                {
+                    var ph = new FestivalPhoto
+                    {
+                        Id = r.GetInt32(0), FestivalId = r.GetInt32(1), Path = ContentUpgrade.PhotoFolder + r.GetString(2), Caption = r.GetString(3),
+                        Author = r.GetString(4), License = r.GetString(5), LicenseUrl = r.GetString(6), FilePage = r.GetString(7),
+                    };
+                    if (!photos.TryGetValue(ph.FestivalId, out var list)) photos[ph.FestivalId] = list = new List<FestivalPhoto>();
+                    list.Add(ph);
+                }
+
+            static string[] Lines(string value) => value.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
             var festivals = new List<Festival>();
             using (var cmd = FiestackDb.Command(conn, null,
                 """
                 SELECT f.festival_id, f.category_id, f.region_id, f.name, f.city_province, f.month_no, f.date_text, f.history,
-                       f.highlights, f.why_celebrated, f.image_path, f.source, f.verification_status, f.sort_order, c.name, r.name
+                       f.highlights, f.why_celebrated, f.image_path, f.source, f.verification_status, f.sort_order, c.name, r.name,
+                       f.overview, f.practical, f.did_you_know, f.source_note, f.status_note
                 FROM festivals f
                 JOIN categories c ON c.category_id = f.category_id
                 JOIN regions r ON r.region_id = f.region_id
@@ -70,15 +98,21 @@ public sealed partial class FiestaService
                 """))
             using (var r = cmd.ExecuteReader())
                 while (r.Read())
+                {
+                    int id = r.GetInt32(0);
                     festivals.Add(new Festival
                     {
-                        Id = r.GetInt32(0), CategoryId = r.GetInt32(1), RegionId = r.GetInt32(2), Name = r.GetString(3),
+                        Id = id, CategoryId = r.GetInt32(1), RegionId = r.GetInt32(2), Name = r.GetString(3),
                         Location = r.GetString(4), MonthNo = r.IsDBNull(5) ? null : r.GetInt32(5), DateText = r.GetString(6),
-                        History = r.GetString(7),
-                        Highlights = r.GetString(8).Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries),
+                        History = r.GetString(7), Highlights = Lines(r.GetString(8)),
                         WhyCelebrated = r.GetString(9), ImagePath = r.IsDBNull(10) ? null : r.GetString(10), Source = r.GetString(11),
                         VerificationStatus = r.GetString(12), SortOrder = r.GetInt32(13), CategoryName = r.GetString(14), RegionName = r.GetString(15),
+                        Overview = r.GetString(16), Practical = Lines(r.GetString(17)), DidYouKnow = Lines(r.GetString(18)),
+                        SourceNote = r.GetString(19), StatusNote = r.GetString(20),
+                        Sources = sources.TryGetValue(id, out var s) ? s.ToArray() : Array.Empty<FestivalSource>(),
+                        Photos = photos.TryGetValue(id, out var ph) ? ph.ToArray() : Array.Empty<FestivalPhoto>(),
                     });
+                }
 
             Catalog = new FestivalCatalog(categories.ToArray(), regions.ToArray(), festivals.ToArray());
 

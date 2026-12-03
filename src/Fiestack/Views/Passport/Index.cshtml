@@ -44,7 +44,7 @@
                             <p class="passport-date num">@e.Stamp.SavedAt.ToString("dd MMM yyyy").ToUpperInvariant()</p>
                         </div>
                         <div class="passport-under">
-                            <span class="verify-chip @(f.IsIncomplete ? "is-incomplete" : "")"><i data-lucide="shield-alert"></i> @f.VerificationStatus</span>
+                            <span class="verify-chip @(f.IsIncomplete ? "is-incomplete" : f.IsSourced ? "is-sourced" : "")"><i data-lucide="@(f.IsSourced ? "badge-check" : "shield-alert")"></i> @f.VerificationStatus</span>
                             <div class="passport-actions">
                                 <form method="post" action="/open/festival/@f.Id" asp-antiforgery="true">
                                     <button class="btn btn-secondary btn-sm" type="submit"><i data-lucide="book-open"></i> Open summary</button>

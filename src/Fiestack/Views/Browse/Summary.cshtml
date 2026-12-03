@@ -2,11 +2,13 @@
 @{
     var f = Model.Festival;
     ViewData["Title"] = f.Name;
+    var photo = f.Photo;
+    var inset = f.Photos.Length > 1 ? f.Photos[1] : null;
 }
 <partial name="_ScreenBar" model="Model" />
 
 <article aria-labelledby="fest-title" data-cat="@Model.Category.Slug">
-    <header class="summary-poster">
+    <header class="summary-poster @(photo != null ? "has-photo" : "")">
         <div>
             <p class="eyebrow">Festival summary · <span class="num">@Model.Position of @Model.Total</span> in @Model.Category.Name</p>
             <h1 id="fest-title">@f.Name</h1>
@@ -14,11 +16,35 @@
                 <span><i data-lucide="map-pin"></i> @f.Location</span>
                 <span><i data-lucide="calendar-days"></i> @f.WhenText</span>
             </p>
+            <span class="poster-status @(f.IsIncomplete ? "is-limited" : "")"><i data-lucide="@(f.IsSourced ? "badge-check" : "shield-alert")"></i> @f.VerificationStatus</span>
         </div>
-        <figure>
-            <partial name="_FestArt" model="f" view-data='new ViewDataDictionary(ViewData) { ["ArtSize"] = "lg" }' />
-            <figcaption>@(string.IsNullOrEmpty(f.ImagePath) ? "Illustration only, no verified photo yet" : "Photo: " + f.Name)</figcaption>
-        </figure>
+        @if (photo != null)
+        {
+            <figure class="poster-photo @(inset != null ? "has-inset" : "")">
+                <div class="photo-stack">
+                    <img class="photo-main" src="@photo.Path" alt="@photo.Caption" width="1280" height="853" />
+                    @if (inset != null)
+                    {
+                        <img class="photo-inset" src="@inset.Path" alt="@inset.Caption" width="1280" height="853" loading="lazy" />
+                    }
+                    <span class="fest-month num @(f.MonthNo is >= 1 and <= 12 ? "" : "is-long")">@(f.MonthNo is >= 1 and <= 12 ? Months.Short(f.MonthNo) : "Moves")</span>
+                </div>
+                <figcaption>
+                    <partial name="_PhotoCredit" model="photo" view-data='new ViewDataDictionary(ViewData) { ["Label"] = inset != null ? "Main photo" : null }' />
+                    @if (inset != null)
+                    {
+                        <partial name="_PhotoCredit" model="inset" view-data='new ViewDataDictionary(ViewData) { ["Label"] = "Inset" }' />
+                    }
+                </figcaption>
+            </figure>
+        }
+        else
+        {
+            <figure>
+                <partial name="_FestArt" model="f" view-data='new ViewDataDictionary(ViewData) { ["ArtSize"] = "lg", ["Drawn"] = true }' />
+                <figcaption>Illustration only, no openly licensed photo found yet</figcaption>
+            </figure>
+        }
     </header>
 
     <div class="summary-actions">
@@ -48,6 +74,13 @@
 
     <div class="summary-body">
         <div>
+            @if (!string.IsNullOrWhiteSpace(f.Overview))
+            {
+                <section class="summary-section">
+                    <h2>Overview</h2>
+                    <p class="summary-lead">@f.Overview</p>
+                </section>
+            }
             <section class="summary-section">
                 <h2>Historical background</h2>
                 <p>@f.History</p>
@@ -72,14 +105,72 @@
                 <h2>Why it is celebrated</h2>
                 <p>@f.WhyCelebrated</p>
             </section>
+            @if (f.Practical.Length > 0)
+            {
+                <section class="summary-section">
+                    <h2>When and where</h2>
+                    <ul class="practical-list">
+                        @foreach (var p in f.Practical)
+                        {
+                            <li><i data-lucide="calendar-check"></i><span>@p</span></li>
+                        }
+                    </ul>
+                </section>
+            }
+            @if (f.DidYouKnow.Length > 0)
+            {
+                <section class="summary-section">
+                    <h2>Did you know?</h2>
+                    <div class="dyk-list">
+                        @foreach (var d in f.DidYouKnow)
+                        {
+                            <p class="dyk"><i data-lucide="lightbulb"></i><span>@d</span></p>
+                        }
+                    </div>
+                </section>
+            }
+            @if (f.Sources.Length > 0)
+            {
+                <section class="summary-section" id="sources">
+                    <h2>Sources</h2>
+                    <ol class="source-list">
+                        @foreach (var s in f.Sources)
+                        {
+                            <li>
+                                <a href="@s.Url" target="_blank" rel="noopener noreferrer">@s.Title</a>
+                                <span class="source-pub">@s.Publisher</span>
+                            </li>
+                        }
+                    </ol>
+                </section>
+            }
             <p class="next-hint">Previous: <strong>@Model.Previous.Name</strong> · Next: <strong>@Model.Next.Name</strong>. Next and Previous wrap around inside @Model.Category.Name.</p>
         </div>
 
         <aside class="summary-aside" aria-label="Festival facts">
-            <div class="verify-note @(f.IsIncomplete ? "is-incomplete" : "")" role="note">
-                <i data-lucide="shield-alert"></i>
-                <span><strong>@f.VerificationStatus</strong> Not officially confirmed. Check with NCCA or TPB before citing.</span>
+            <div class="verify-note @(f.IsIncomplete ? "is-incomplete" : "is-sourced")" role="note">
+                <i data-lucide="@(f.IsSourced ? "badge-check" : "shield-alert")"></i>
+                <span>
+                    <strong>@f.VerificationStatus</strong>
+                    @if (f.IsSourced)
+                    {
+                        <text>Based on the @f.Sources.Length source@(f.Sources.Length == 1 ? "" : "s") listed on this page.</text>
+                    }
+                    else if (!string.IsNullOrWhiteSpace(f.StatusNote))
+                    {
+                        @f.StatusNote
+                    }
+                    else
+                    {
+                        <text>Not officially confirmed.</text>
+                    }
+                    @Verification.ConfirmLine
+                </span>
             </div>
+            @if (!string.IsNullOrWhiteSpace(f.SourceNote))
+            {
+                <p class="source-note"><i data-lucide="info"></i> <span><strong>Source note:</strong> @f.SourceNote</span></p>
+            }
             <div class="facts">
                 <p class="facts-head mb-0">Fiesta facts</p>
                 <dl class="fact-list">
@@ -89,7 +180,14 @@
                     <div><dt><i data-lucide="tag"></i> Category</dt><dd>@f.CategoryName</dd></div>
                 </dl>
             </div>
-            <p class="source-line"><i data-lucide="book-open"></i> <span><strong>Information source:</strong> @f.Source</span></p>
+            @if (f.Sources.Length > 0)
+            {
+                <p class="source-line"><i data-lucide="book-open"></i> <span><strong>Sources:</strong> <a href="#sources">@f.Sources.Length listed below</a>. Photos are credited on the <a href="/credits">Credits</a> page.</span></p>
+            }
+            else
+            {
+                <p class="source-line"><i data-lucide="book-open"></i> <span><strong>Information source:</strong> @f.Source</span></p>
+            }
         </aside>
     </div>
 </article>
