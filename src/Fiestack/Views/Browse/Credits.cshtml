@@ -1,0 +1,41 @@
+@model CreditsModel
+@inject FiestaService Svc
+@{
+    ViewData["Title"] = "Photo credits";
+}
+<header class="page-head">
+    <p class="eyebrow">Credits</p>
+    <h1>Photo credits</h1>
+    <p>Fiestack shows <span class="num">@Model.Photos.Length</span> photos of <span class="num">@Model.FestivalCount</span> festivals. Every photo comes from Wikimedia Commons under an open license and is bundled with the app. Festivals without a suitable photo keep their drawn illustration.</p>
+</header>
+
+@if (Model.Photos.Length == 0)
+{
+    <div class="empty">
+        <span class="kiping"><i data-lucide="image-off"></i></span>
+        <h3>Wala pang litrato</h3>
+        <p>No photos are bundled yet. Every festival uses its drawn illustration.</p>
+    </div>
+}
+else
+{
+    <ol class="credit-grid">
+        @foreach (var c in Model.Photos)
+        {
+            var cat = Svc.Catalog.FindCategory(c.Festival.CategoryId);
+            <li class="credit-card" data-cat="@cat?.Slug">
+                <img src="@c.Photo.Path" alt="@c.Photo.Caption" loading="lazy" />
+                <div class="credit-body">
+                    <p class="credit-fest"><a href="/go/festival/@c.Festival.Id">@c.Festival.Name</a></p>
+                    <p class="credit-caption">@c.Photo.Caption</p>
+                    <dl class="credit-meta">
+                        <div><dt>Author</dt><dd>@c.Photo.Author</dd></div>
+                        <div><dt>License</dt><dd><a href="@c.Photo.LicenseUrl" target="_blank" rel="noopener noreferrer license">@c.Photo.License</a></dd></div>
+                        <div><dt>File page</dt><dd><a href="@c.Photo.FilePage" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></dd></div>
+                    </dl>
+                </div>
+            </li>
+        }
+    </ol>
+}
+<p class="mt-4"><a class="btn btn-primary" href="/"><i data-lucide="tent"></i> Back to the festivals</a></p>

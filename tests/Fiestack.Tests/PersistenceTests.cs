@@ -67,7 +67,7 @@ public sealed class PersistenceTests : IDisposable
             Assert.Equal(Verification.DefaultSource, f.Source);
             Assert.NotEqual(Verification.Verified, f.VerificationStatus);
             Assert.False(string.IsNullOrWhiteSpace(f.History));
-            Assert.Null(f.ImagePath);
+            Assert.Equal(f.Photo?.Path, f.ImagePath);
         });
     }
 

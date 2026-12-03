@@ -44,14 +44,25 @@
                 var cat = Svc.Catalog.FindCategory(f.CategoryId);
                 <form method="post" action="/open/festival/@f.Id" asp-antiforgery="true">
                     <button type="submit" class="ticket" data-cat="@cat?.Slug" aria-label="Read the summary of @f.Name">
-                        <span class="ticket-stub pat-@(f.Id % 4)">
-                            <i data-lucide="@(cat?.Icon ?? "sparkles")" aria-hidden="true"></i>
+                        <span class="ticket-stub pat-@(f.Id % 4) @(f.Photo != null ? "has-photo" : "")">
+                            @if (f.Photo != null)
+                            {
+                                <img src="@f.Photo.Path" alt="" loading="lazy" />
+                            }
+                            else
+                            {
+                                <i data-lucide="@(cat?.Icon ?? "sparkles")" aria-hidden="true"></i>
+                            }
                             <span class="ticket-mon">@Months.Short(f.MonthNo)</span>
                         </span>
                         <span class="ticket-body">
                             <span class="ticket-cat">@cat?.Name</span>
                             <span class="ticket-name">@f.Name</span>
                             <span class="ticket-meta">@f.Location · @f.DateText</span>
+                            @if (f.Photo != null)
+                            {
+                                <span class="ticket-credit">Photo: @f.Photo.Author, @f.Photo.License</span>
+                            }
                         </span>
                     </button>
                 </form>

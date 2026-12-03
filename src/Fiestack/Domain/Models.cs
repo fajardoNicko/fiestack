@@ -38,10 +38,19 @@ public sealed class Festival
     public int SortOrder { get; init; }
     public string CategoryName { get; init; } = "";
     public string RegionName { get; init; } = "";
+    public string Overview { get; init; } = "";
+    public string[] Practical { get; init; } = Array.Empty<string>();
+    public string[] DidYouKnow { get; init; } = Array.Empty<string>();
+    public string SourceNote { get; init; } = "";
+    public string StatusNote { get; init; } = "";
+    public FestivalSource[] Sources { get; init; } = Array.Empty<FestivalSource>();
+    public FestivalPhoto[] Photos { get; init; } = Array.Empty<FestivalPhoto>();
 
     public bool IsMovable => MonthNo is null;
     public string MonthName => Months.Name(MonthNo);
-    public bool IsIncomplete => VerificationStatus == Verification.Incomplete;
+    public bool IsIncomplete => VerificationStatus is Verification.Incomplete or Verification.Limited;
+    public bool IsSourced => VerificationStatus == Verification.Sourced;
+    public FestivalPhoto? Photo => Photos.Length > 0 ? Photos[0] : null;
 
     public string WhenText =>
         MonthNo is null || string.Equals(DateText, MonthName, StringComparison.OrdinalIgnoreCase)
@@ -49,11 +58,37 @@ public sealed class Festival
             : $"{MonthName} · {DateText}";
 }
 
+public sealed class FestivalSource
+{
+    public int Id { get; init; }
+    public int FestivalId { get; init; }
+    public string Title { get; init; } = "";
+    public string Publisher { get; init; } = "";
+    public string Url { get; init; } = "";
+}
+
+public sealed class FestivalPhoto
+{
+    public int Id { get; init; }
+    public int FestivalId { get; init; }
+    public string Path { get; init; } = "";
+    public string Caption { get; init; } = "";
+    public string Author { get; init; } = "";
+    public string License { get; init; } = "";
+    public string LicenseUrl { get; init; } = "";
+    public string FilePage { get; init; } = "";
+
+    public string Credit => $"Photo: {Author}, {License} via Wikimedia Commons";
+}
+
 public static class Verification
 {
     public const string Pending = "Pending verification";
     public const string Incomplete = "Incomplete, needs verification";
     public const string Verified = "Verified";
+    public const string Sourced = "Sourced";
+    public const string Limited = "Limited sources";
+    public const string ConfirmLine = "Confirm details with NCCA (ncca.gov.ph) or TPB (tpb.gov.ph) before citing.";
     public const string DefaultSource = "Verify with NCCA (ncca.gov.ph) / TPB (tpb.gov.ph)";
     public const string ToVerify = "Details to be verified with NCCA/TPB.";
 }

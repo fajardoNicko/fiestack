@@ -3,11 +3,13 @@
 @{
     var cat = Svc.Catalog.FindCategory(Model.CategoryId);
     var size = ViewData["ArtSize"] as string ?? "sm";
+    var photo = ViewData["Drawn"] is true ? null : Model.Photo;
 }
-<span class="fest-art fest-art-@size pat-@(Model.Id % 4)" data-cat="@cat?.Slug">
-    @if (!string.IsNullOrEmpty(Model.ImagePath))
+<span class="fest-art fest-art-@size pat-@(Model.Id % 4) @(photo != null ? "has-photo" : "")" data-cat="@cat?.Slug">
+    @if (photo != null)
     {
-        <img src="@Model.ImagePath" alt="@Model.Name" />
+        <img src="@photo.Path" alt="" loading="lazy" />
+        <span class="art-credit">Photo: @photo.Author, @photo.License</span>
     }
     else
     {
