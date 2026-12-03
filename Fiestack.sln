@@ -1,0 +1,36 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{C9804B1C-D720-44C6-9751-6B6DC042C57C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Fiestack", "src\Fiestack\Fiestack.csproj", "{D9E73526-C331-444A-92DD-ED8B70954D30}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{84D5ECF7-C7E5-48B1-8BDF-9067AD807DFD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Fiestack.Tests", "tests\Fiestack.Tests\Fiestack.Tests.csproj", "{446E9B80-C004-43A3-9440-D3FE7E5AFFCD}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D9E73526-C331-444A-92DD-ED8B70954D30}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D9E73526-C331-444A-92DD-ED8B70954D30}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D9E73526-C331-444A-92DD-ED8B70954D30}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D9E73526-C331-444A-92DD-ED8B70954D30}.Release|Any CPU.Build.0 = Release|Any CPU
+		{446E9B80-C004-43A3-9440-D3FE7E5AFFCD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{446E9B80-C004-43A3-9440-D3FE7E5AFFCD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{446E9B80-C004-43A3-9440-D3FE7E5AFFCD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{446E9B80-C004-43A3-9440-D3FE7E5AFFCD}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{D9E73526-C331-444A-92DD-ED8B70954D30} = {C9804B1C-D720-44C6-9751-6B6DC042C57C}
+		{446E9B80-C004-43A3-9440-D3FE7E5AFFCD} = {84D5ECF7-C7E5-48B1-8BDF-9067AD807DFD}
+	EndGlobalSection
+EndGlobal
