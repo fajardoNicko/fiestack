@@ -97,6 +97,8 @@ docs/
 
 ## Assumptions
 
+**Design note:** the guideline suggests one shared "Pasko sa Gabi" palette and font pair for all four apps. At the client's request, each Handaan Suite app now has its own visual identity instead (Fiestack: fiesta street poster, Kadena Fiesta: komiks and teatro poster, Bodega Buena and Pila Buena: sari-sari and palengke signage). The required data structures, features and database rules are unchanged.
+
 - **Festival content is conservative and unverified.** The 42 festivals keep the category, region, location and date text from Appendix A exactly. Histories, highlights and "why" lines contain only short, widely documented facts. Where we were not confident, the field says "Details to be verified with NCCA/TPB." Every festival is marked either **Pending verification** or **Incomplete, needs verification**, and the UI shows this on every card and summary. Nothing is presented as officially confirmed. The source line on every festival is "Verify with NCCA (ncca.gov.ph) / TPB (tpb.gov.ph)".
 - **Month numbers** come from Appendix A.3. For example, Sinulog's "3rd Sunday" is January, Halaran's "1st week" is October, and Paraw Regatta's "3rd Sunday" is February. The A.1 date text is stored unchanged in `date_text`. Moriones, Hinugyaw, Eid'l Fitr, Eid'l Adha and Mawlid have `month_no = NULL` and appear under the **Movable** month chip.
 - **No photos.** The app does not use fabricated or stock photos. `image_path` is NULL for every festival, so each one shows an illustration tile with its category's Lucide icon and the caption "Illustration only · no verified photo yet". If an `image_path` is set later, that image is shown instead.
