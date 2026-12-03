@@ -35,6 +35,12 @@ public sealed class CategoryModel : ScreenModel
     public Region? ActiveRegion { get; init; }
 }
 
+public sealed class HowItWorksModel : ScreenModel
+{
+    public bool Closed { get; init; }
+    public required string[] Saved { get; init; }
+}
+
 public sealed class SearchModel : ScreenModel
 {
     public required string Query { get; init; }
@@ -190,9 +196,18 @@ public sealed class BrowseController : Controller
         if (closed)
         {
             _nav.Closed = true;
-            TempData["Info"] = "Fiestack closed. The navigation stack is now empty.";
+            TempData["Info"] = "Fiestack closed. Salamat sa pagbisita!";
         }
         return Redirect("/");
+    }
+
+    [HttpGet("how-it-works")]
+    public IActionResult HowItWorks()
+    {
+        var stack = _nav.Load();
+        var visitor = Visitor.Id(HttpContext);
+        var saved = Array.ConvertAll(_svc.Passport(visitor), s => Catalog.FindFestival(s.FestivalId)?.Name ?? "Festival");
+        return View(new HowItWorksModel { Crumbs = Navigator.Breadcrumb(stack, Catalog), Closed = _nav.Closed && stack.IsEmpty(), Saved = saved });
     }
 
     [HttpGet("go/category/{id:int}")]

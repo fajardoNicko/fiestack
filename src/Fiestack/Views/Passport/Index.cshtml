@@ -6,11 +6,11 @@
     <div>
         <p class="eyebrow">Republika ng mga Fiesta · Saved list</p>
         <h1>My Fiesta Passport</h1>
-        <p>Every festival you save gets a stamp. Stamps are kept in a second stack, so the newest stamp is always on top. Saving the same festival again moves its stamp back to the top.</p>
+        <p>Every festival you save gets a stamp. The newest stamp is always on top. Saving the same festival again moves its stamp back to the top.</p>
     </div>
     <dl class="passport-stats">
-        <div><dt>Count</dt><dd class="num">@Model.Entries.Length</dd></div>
-        <div><dt>Peek()</dt><dd>@(Model.Entries.Length == 0 ? "—" : Model.Entries[0].Festival.Name)</dd></div>
+        <div><dt>Stamps</dt><dd class="num">@Model.Entries.Length</dd></div>
+        <div><dt>Newest</dt><dd>@(Model.Entries.Length == 0 ? "—" : Model.Entries[0].Festival.Name)</dd></div>
     </dl>
 </section>
 

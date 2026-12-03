@@ -32,12 +32,11 @@
 .crumb:hover { color: var(--cranberry); text-decoration-color: currentColor; }
 .crumb.is-current { color: var(--ink); text-decoration: none; cursor: default; font-weight: 800; display: inline-flex; align-items: center; }
 
-.browse-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--s-4); align-items: start; }
+.browse-layout { display: block; }
 .browse-main { min-width: 0; }
-@media (max-width: 1000px) { .browse-layout { grid-template-columns: 1fr; } }
 
 .stack-panel {
-  position: sticky; top: var(--s-2); background: var(--snow); border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--snow); border: 1px solid var(--line); border-radius: var(--radius);
   padding: var(--s-3) var(--s-2); border-top: 3px solid var(--gold);
 }
 .stack-count { font-family: var(--font-head); font-size: var(--fs-24); color: var(--pine); margin: 0 0 var(--s-2); }
@@ -54,7 +53,6 @@
 }
 .stack-node.is-top .stack-level { background: var(--gold); color: var(--ink); }
 .stack-label { min-width: 0; overflow-wrap: anywhere; }
-@media (max-width: 1000px) { .stack-panel { position: static; } }
 
 .fiesta-hero { padding-right: 180px; }
 .fiesta-hero .parol-deco { width: 120px; height: 190px; top: 18px; right: 40px; }
@@ -282,3 +280,7 @@
 .passport-stamp .verify-chip { align-self: flex-start; }
 .passport-actions { display: flex; gap: var(--s-1); flex-wrap: wrap; margin-top: auto; }
 .passport-actions form { margin: 0; }
+
+.how-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--s-3); align-items: start; }
+.how-grid .card:last-child { grid-column: 1 / -1; }
+@media (max-width: 860px) { .how-grid { grid-template-columns: 1fr; } }

@@ -14,7 +14,7 @@
             </svg>
             <p class="eyebrow">Philippine festivals · @Model.Total entries · Appendix A</p>
             <h1>Pile up the fiestas, one tap at a time.</h1>
-            <p>Pick a category stamp, choose a festival, then read its summary. Every screen you open is pushed onto your navigation stack, and Back pops it off again.</p>
+            <p>Pick a category stamp, choose a festival, then read its summary. Back always returns you to the screen you came from, and the trail above lets you jump to any earlier step.</p>
             <form class="search-bar" method="post" action="/search" asp-antiforgery="true" role="search">
                 <label class="sr-only" for="q">Search festivals by name</label>
                 <input id="q" name="q" type="search" placeholder="Search a festival, e.g. Sinulog or Panagbenga" maxlength="60" required />
@@ -54,7 +54,7 @@
         </section>
 
         <section aria-labelledby="cat-title">
-            <p class="eyebrow mb-0">Frame 1 · General Category</p>
+            <p class="eyebrow mb-0">Festival categories</p>
             <h2 id="cat-title">Choose a category stamp</h2>
             <div class="stamp-grid">
                 @foreach (var tile in Model.Tiles)
@@ -73,5 +73,4 @@
             </div>
         </section>
     </div>
-    <partial name="_StackPanel" model="Model" />
 </div>

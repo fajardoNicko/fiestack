@@ -14,7 +14,7 @@
                     <figcaption>@(string.IsNullOrEmpty(f.ImagePath) ? "Illustration only · no verified photo yet" : "Photo: " + f.Name)</figcaption>
                 </figure>
                 <div class="summary-head">
-                    <p class="eyebrow mb-0">Frame 3 · Festival Summary · <span class="num">@Model.Position of @Model.Total</span> in @Model.Category.Name</p>
+                    <p class="eyebrow mb-0">Festival summary · <span class="num">@Model.Position of @Model.Total</span> in @Model.Category.Name</p>
                     <h1 id="fest-title">@f.Name</h1>
                     <div class="verify-note @(f.IsIncomplete ? "is-incomplete" : "")" role="note">
                         <i data-lucide="shield-alert"></i>
@@ -82,5 +82,4 @@
         </div>
         <p class="text-small muted next-hint">Previous: <strong>@Model.Previous.Name</strong> · Next: <strong>@Model.Next.Name</strong>. Next and Previous wrap around inside @Model.Category.Name.</p>
     </div>
-    <partial name="_StackPanel" model="Model" />
 </div>
