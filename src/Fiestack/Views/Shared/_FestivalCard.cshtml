@@ -13,7 +13,6 @@
             <span class="fest-meta"><i data-lucide="map"></i> @Model.RegionName</span>
             <span class="fest-meta"><i data-lucide="calendar-days"></i> @Model.WhenText</span>
             <span class="fest-foot">
-                <span class="verify-chip @(Model.IsIncomplete ? "is-incomplete" : Model.IsSourced ? "is-sourced" : "")"><i data-lucide="@(Model.IsSourced ? "badge-check" : "shield-alert")"></i> @Model.VerificationStatus</span>
                 <span class="fest-open">Read summary <i data-lucide="arrow-right"></i></span>
             </span>
         </span>

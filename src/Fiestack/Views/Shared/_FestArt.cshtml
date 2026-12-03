@@ -8,9 +8,7 @@
 <span class="fest-art fest-art-@size pat-@(Model.Id % 4) @(photo != null ? "has-photo" : "")" data-cat="@cat?.Slug">
     @if (photo != null)
     {
-        <img src="@photo.Path" alt="" loading="lazy" />
-        <span class="art-credit">Photo: @photo.Author, @photo.License</span>
-    }
+        <img src="@photo.Path" alt="" loading="lazy" />    }
     else
     {
         <i data-lucide="@(cat?.Icon ?? "sparkles")" aria-hidden="true"></i>

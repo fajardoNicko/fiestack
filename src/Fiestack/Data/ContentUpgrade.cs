@@ -6,7 +6,7 @@ namespace Fiestack.Data;
 public static class ContentUpgrade
 {
     public const string VersionKey = "festival_content_version";
-    public const int Version = 1;
+    public const int Version = 2;
     public const string PhotoFolder = "/img/festivals/";
 
     public static int StoredVersion(SqliteConnection conn, SqliteTransaction? tx) =>
