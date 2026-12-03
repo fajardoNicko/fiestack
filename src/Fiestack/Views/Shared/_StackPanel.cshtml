@@ -1,0 +1,20 @@
+@model ScreenModel
+<aside class="stack-panel" aria-label="Navigation stack">
+    <p class="eyebrow mb-0">Your navigation stack</p>
+    <p class="stack-count num">Count = @Model.Depth</p>
+    <ol class="stack-list">
+        @for (int i = Model.Crumbs.Length - 1; i >= 0; i--)
+        {
+            var c = Model.Crumbs[i];
+            <li class="stack-node @(c.IsCurrent ? "is-top" : "")">
+                <span class="stack-level num">@c.Level</span>
+                <span class="stack-label">@c.Label</span>
+                @if (c.IsCurrent)
+                {
+                    <span class="badge badge-gold">top · Peek()</span>
+                }
+            </li>
+        }
+    </ol>
+    <p class="text-small muted mb-0">Opening a screen pushes it. Back pops it. Next and Previous pop the summary, then push its neighbour.</p>
+</aside>

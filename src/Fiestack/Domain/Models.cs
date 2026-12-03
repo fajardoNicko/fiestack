@@ -41,6 +41,12 @@ public sealed class Festival
 
     public bool IsMovable => MonthNo is null;
     public string MonthName => Months.Name(MonthNo);
+    public bool IsIncomplete => VerificationStatus == Verification.Incomplete;
+
+    public string WhenText =>
+        MonthNo is null || string.Equals(DateText, MonthName, StringComparison.OrdinalIgnoreCase)
+            ? DateText
+            : $"{MonthName} · {DateText}";
 }
 
 public static class Verification

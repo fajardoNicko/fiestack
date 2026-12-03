@@ -1,0 +1,16 @@
+@model Festival
+<form method="post" action="/open/festival/@Model.Id" asp-antiforgery="true" class="fest-card-form">
+    <button type="submit" class="fest-card" aria-label="Open the summary of @Model.Name">
+        <partial name="_FestArt" model="Model" />
+        <span class="fest-body">
+            <span class="fest-name">@Model.Name</span>
+            <span class="fest-meta"><i data-lucide="map-pin"></i> @Model.Location</span>
+            <span class="fest-meta"><i data-lucide="map"></i> @Model.RegionName</span>
+            <span class="fest-meta"><i data-lucide="calendar-days"></i> @Model.WhenText</span>
+            <span class="fest-foot">
+                <span class="verify-chip @(Model.IsIncomplete ? "is-incomplete" : "")"><i data-lucide="shield-alert"></i> @Model.VerificationStatus</span>
+                <span class="fest-open">OK <i data-lucide="arrow-right"></i></span>
+            </span>
+        </span>
+    </button>
+</form>

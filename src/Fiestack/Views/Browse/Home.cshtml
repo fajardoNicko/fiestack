@@ -1,0 +1,77 @@
+@model HomeModel
+@{
+    ViewData["Title"] = "Festival categories";
+    var monthName = Months.Name(Model.Today.Month);
+}
+<partial name="_ScreenBar" model="Model" />
+
+<div class="browse-layout">
+    <div class="browse-main">
+        <section class="hero fiesta-hero">
+            <svg class="parol-deco" viewBox="-20 -24 40 64" aria-hidden="true">
+                <g transform="translate(0 -6) scale(.7)"><path d="M0 -18L4.11 -5.66L17.12 -5.56L6.66 2.16L10.58 14.56L0 7L-10.58 14.56L-6.66 2.16L-17.12 -5.56L-4.11 -5.66Z" fill="none" stroke="#C9A24B" stroke-width="1.6" /><circle r="3.4" fill="#C9A24B" /></g>
+                <g transform="translate(0 20)"><path d="M0 -18L4.11 -5.66L17.12 -5.56L6.66 2.16L10.58 14.56L0 7L-10.58 14.56L-6.66 2.16L-17.12 -5.56L-4.11 -5.66Z" fill="none" stroke="#C9A24B" stroke-width="1.2" /><circle r="3" fill="#9B1B30" /></g>
+            </svg>
+            <p class="eyebrow">Philippine festivals · @Model.Total entries · Appendix A</p>
+            <h1>Pile up the fiestas, one tap at a time.</h1>
+            <p>Pick a category stamp, choose a festival, then read its summary. Every screen you open is pushed onto your navigation stack, and Back pops it off again.</p>
+            <form class="search-bar" method="post" action="/search" asp-antiforgery="true" role="search">
+                <label class="sr-only" for="q">Search festivals by name</label>
+                <input id="q" name="q" type="search" placeholder="Search a festival, e.g. Sinulog or Panagbenga" maxlength="60" required />
+                <button class="btn btn-primary" type="submit"><i data-lucide="search"></i> Search</button>
+            </form>
+        </section>
+
+        <section class="month-strip" aria-labelledby="month-title">
+            <div class="strip-head">
+                <div>
+                    <p class="eyebrow mb-0">Happening this month</p>
+                    <h2 id="month-title" class="mb-0">@monthName @Model.Today.Year</h2>
+                </div>
+                <span class="badge badge-muted num">@Model.ThisMonth.Length festival@(Model.ThisMonth.Length == 1 ? "" : "s")</span>
+            </div>
+            @if (Model.ThisMonth.Length == 0)
+            {
+                <div class="empty"><i data-lucide="calendar-x"></i><h3>Walang fiesta this month</h3><p>None of the seeded festivals fall in @monthName. Browse a category below instead.</p></div>
+            }
+            else
+            {
+                <div class="strip">
+                    @foreach (var f in Model.ThisMonth)
+                    {
+                        <form method="post" action="/open/festival/@f.Id" asp-antiforgery="true">
+                            <button type="submit" class="strip-card">
+                                <partial name="_FestArt" model="f" view-data='new ViewDataDictionary(ViewData) { ["ArtSize"] = "xs" }' />
+                                <span>
+                                    <span class="strip-name">@f.Name</span>
+                                    <span class="strip-meta">@f.Location · @f.DateText</span>
+                                </span>
+                            </button>
+                        </form>
+                    }
+                </div>
+            }
+        </section>
+
+        <section aria-labelledby="cat-title">
+            <p class="eyebrow mb-0">Frame 1 · General Category</p>
+            <h2 id="cat-title">Choose a category stamp</h2>
+            <div class="stamp-grid">
+                @foreach (var tile in Model.Tiles)
+                {
+                    <form method="post" action="/open/category/@tile.Category.Id" asp-antiforgery="true">
+                        <button type="submit" class="stamp-tile" data-cat="@tile.Category.Slug">
+                            <span class="stamp-inner">
+                                <span class="stamp-icon"><i data-lucide="@tile.Category.Icon"></i></span>
+                                <span class="stamp-name">@tile.Category.Name</span>
+                                <span class="stamp-desc">@tile.Category.Description</span>
+                                <span class="stamp-count num">@tile.Count festival@(tile.Count == 1 ? "" : "s")</span>
+                            </span>
+                        </button>
+                    </form>
+                }
+            </div>
+        </section>
+    </div>
+    <partial name="_StackPanel" model="Model" />
+</div>

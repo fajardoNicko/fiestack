@@ -1,0 +1,88 @@
+@model CategoryModel
+@{
+    ViewData["Title"] = Model.Category.Name;
+    var s = Model.Screen;
+    string F(int? region, int? month, string? q)
+    {
+        var parts = new List<string>();
+        if (region != null) parts.Add("region=" + region);
+        if (month != null) parts.Add("month=" + month);
+        if (!string.IsNullOrWhiteSpace(q)) parts.Add("q=" + Uri.EscapeDataString(q));
+        return "/filter" + (parts.Count > 0 ? "?" + string.Join("&", parts) : "");
+    }
+}
+<partial name="_ScreenBar" model="Model" />
+
+<div class="browse-layout">
+    <div class="browse-main">
+        <header class="cat-head" data-cat="@Model.Category.Slug">
+            <span class="cat-stamp"><i data-lucide="@Model.Category.Icon"></i></span>
+            <div>
+                <p class="eyebrow mb-0">Frame 2 · Specific Category</p>
+                <h1 class="mb-0">@Model.Category.Name</h1>
+                <p class="muted mb-0">@Model.Category.Description</p>
+            </div>
+        </header>
+
+        <section class="filters" aria-label="Filters">
+            <div class="filter-row">
+                <span class="filter-label"><i data-lucide="map"></i> Region</span>
+                <div class="chips">
+                    <a class="chip @(s.RegionId == null ? "active" : "")" href="@F(null, s.Month, s.Query)">All regions</a>
+                    @foreach (var r in Model.Regions)
+                    {
+                        <a class="chip @(s.RegionId == r.Region.Id ? "active" : "")" href="@F(r.Region.Id, s.Month, s.Query)">@r.Region.Name <span class="chip-count num">@r.Count</span></a>
+                    }
+                </div>
+            </div>
+            <div class="filter-row">
+                <span class="filter-label"><i data-lucide="calendar-days"></i> Month</span>
+                <div class="chips">
+                    <a class="chip @(s.Month == null ? "active" : "")" href="@F(s.RegionId, null, s.Query)">All months</a>
+                    @foreach (var m in Model.Months)
+                    {
+                        <a class="chip @(s.Month == m.Month ? "active" : "")" href="@F(s.RegionId, m.Month, s.Query)">@Months.Name(m.Month) <span class="chip-count num">@m.Count</span></a>
+                    }
+                </div>
+            </div>
+            <form class="filter-search" method="get" action="/filter" role="search">
+                @if (s.RegionId != null) { <input type="hidden" name="region" value="@s.RegionId" /> }
+                @if (s.Month != null) { <input type="hidden" name="month" value="@s.Month" /> }
+                <label class="sr-only" for="fq">Search this category by festival name</label>
+                <input id="fq" name="q" type="search" value="@s.Query" placeholder="Search @Model.Category.Name by name" maxlength="60" />
+                <button class="btn btn-secondary" type="submit"><i data-lucide="search"></i> Find</button>
+                @if (s.HasFilters)
+                {
+                    <a class="btn btn-ghost" href="/filter"><i data-lucide="x"></i> Clear filters</a>
+                }
+            </form>
+        </section>
+
+        <p class="result-count muted num" role="status">
+            Showing @Model.Festivals.Length of @Model.Total festival@(Model.Total == 1 ? "" : "s")
+            @if (Model.ActiveRegion != null) { <span>· @Model.ActiveRegion.Name</span> }
+            @if (s.Month != null) { <span>· @Months.Name(s.Month)</span> }
+            @if (!string.IsNullOrWhiteSpace(s.Query)) { <span>· “@s.Query”</span> }
+        </p>
+
+        @if (Model.Festivals.Length == 0)
+        {
+            <div class="empty">
+                <i data-lucide="search-x"></i>
+                <h3>Walang tugma</h3>
+                <p>No festival in @Model.Category.Name matches these filters. Try another region or month.</p>
+                <a class="btn btn-secondary" href="/filter"><i data-lucide="x"></i> Clear filters</a>
+            </div>
+        }
+        else
+        {
+            <div class="fest-grid">
+                @foreach (var f in Model.Festivals)
+                {
+                    <partial name="_FestivalCard" model="f" />
+                }
+            </div>
+        }
+    </div>
+    <partial name="_StackPanel" model="Model" />
+</div>
