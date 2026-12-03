@@ -1,4 +1,6 @@
+@inject FiestaService Svc
 @{
+    var passportCount = Svc.PassportCount(Visitor.Id(Context));
     var path = Context.Request.Path.Value ?? "/";
     string Active(string prefix) => (prefix == "/" ? !path.StartsWith("/passport") : path.StartsWith(prefix)) ? "active" : "";
 }
@@ -29,6 +31,7 @@
             <button class="nav-toggle" type="button" aria-label="Open menu" data-nav-toggle><i data-lucide="menu"></i></button>
             <nav class="hd-nav" data-nav>
                 <a href="/" class="@Active("/")"><i data-lucide="tent"></i> Browse</a>
+                <a href="/passport" class="@Active("/passport")"><i data-lucide="stamp"></i> My Fiesta Passport @if (passportCount > 0) { <span class="nav-count num">@passportCount</span> }</a>
             </nav>
         </div>
     </header>

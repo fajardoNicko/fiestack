@@ -32,6 +32,11 @@ app.UseStatusCodePagesWithReExecute("/error/{0}");
 app.UseStaticFiles();
 app.UseRouting();
 app.UseSession();
+app.Use((context, next) =>
+{
+    Visitor.Id(context);
+    return next();
+});
 app.MapControllers();
 
 app.Logger.LogInformation("Fiestack database: {Path}", db.DatabasePath);

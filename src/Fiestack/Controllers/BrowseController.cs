@@ -142,7 +142,7 @@ public sealed class BrowseController : Controller
         IsSaved = IsSaved(festival.Id),
     };
 
-    private bool IsSaved(int festivalId) => false;
+    private bool IsSaved(int festivalId) => _svc.IsSaved(Visitor.Id(HttpContext), festivalId);
 
     private IActionResult Change(Action<ScreenStack> change)
     {
