@@ -52,7 +52,7 @@ public sealed class Festival
 public static class Verification
 {
     public const string Pending = "Pending verification";
-    public const string Incomplete = "Incomplete — needs verification";
+    public const string Incomplete = "Incomplete, needs verification";
     public const string Verified = "Verified";
     public const string DefaultSource = "Verify with NCCA (ncca.gov.ph) / TPB (tpb.gov.ph)";
     public const string ToVerify = "Details to be verified with NCCA/TPB.";

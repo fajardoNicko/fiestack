@@ -2,9 +2,9 @@
     var code = ViewData["Code"] as int? ?? 500;
     ViewData["Title"] = code == 404 ? "Not found" : "Something went wrong";
 }
-<div class="empty mt-4">
-    <i data-lucide="@(code == 404 ? "map-pin-off" : "triangle-alert")"></i>
+<section class="error-card">
+    <p class="error-code num">@(code == 404 ? "404" : "500")</p>
     <h1>@(code == 404 ? "Wala dito ’yan" : "May nagkaproblema")</h1>
     <p>@(code == 404 ? "That page or festival doesn’t exist. It may have been moved." : "Something went wrong on our side. Please try again in a moment.")</p>
     <a class="btn btn-primary" href="/"><i data-lucide="tent"></i> Back to Fiestack</a>
-</div>
+</section>

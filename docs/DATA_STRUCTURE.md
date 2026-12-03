@@ -1,9 +1,9 @@
-# Fiestack — the Stack, explained
+# Fiestack: the Stack, explained
 
 Fiestack uses a **hand-written stack built from linked nodes**. It does not use `System.Collections.Generic.Stack<T>`, and it has no array inside. The same stack class is used twice:
 
-1. **`ScreenStack`** — the navigation history. It drives every screen the visitor sees.
-2. **`PassportStack`** — "My Fiesta Passport", the saved festivals, newest first.
+1. **`ScreenStack`**: the navigation history. It drives every screen the visitor sees.
+2. **`PassportStack`**: "My Fiesta Passport", the saved festivals, newest first.
 
 ## 1. Layout
 
