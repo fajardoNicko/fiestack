@@ -370,7 +370,7 @@ input:focus, select:focus { outline: none; box-shadow: var(--focus); }
 .fest-name { font-family: var(--font-head); font-weight: 800; font-size: var(--fs-24); line-height: 1.05; letter-spacing: -.02em; margin-bottom: 4px; }
 .fest-meta { display: flex; gap: 8px; align-items: flex-start; font-size: var(--fs-14); color: var(--ink-2); line-height: 1.4; }
 .fest-meta svg { flex: none; width: 16px !important; height: 16px !important; margin-top: 2px; color: var(--cat-ink); }
-.fest-foot { display: flex; justify-content: space-between; align-items: center; gap: var(--s-1); margin-top: auto; padding-top: var(--s-2); flex-wrap: wrap; }
+.fest-foot { display: flex; justify-content: flex-end; align-items: center; gap: var(--s-1); margin-top: auto; padding-top: var(--s-2); flex-wrap: wrap; }
 .fest-open { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: var(--fs-14); color: var(--ink); border-bottom: 2px solid var(--cat); padding-bottom: 2px; }
 .fest-open svg { width: 16px; height: 16px; transition: transform .15s ease; }
 .fest-card:hover .fest-open svg { transform: translateX(4px); }
@@ -776,3 +776,8 @@ input:focus, select:focus { outline: none; box-shadow: var(--focus); }
 .credit-meta dt { font-size: var(--fs-12); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); padding-top: 2px; }
 .credit-meta dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
 .verify-chip.is-sourced { background: #DDF3EC; color: #0B4A40; border-color: var(--turquoise); }
+
+.toast-tray { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 1000; width: min(560px, calc(100% - 32px)); display: grid; gap: 8px; cursor: pointer; transition: opacity .4s ease, transform .4s ease; }
+.toast-tray .alert { margin: 0; box-shadow: 0 8px 24px rgba(0, 0, 0, .18); }
+.toast-tray.is-leaving { opacity: 0; transform: translate(-50%, -12px); }
+@media (prefers-reduced-motion: reduce) { .toast-tray { transition: none; } }
